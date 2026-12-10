@@ -8,6 +8,7 @@ const config: NextConfig = {
   // uploads. The API enforces the real limit (MAX_UPLOAD_MB); this just has to be higher.
   experimental: { middlewareClientMaxBodySize: "30mb" },
   async rewrites() {
+    // Read at build time (see frontend/Dockerfile ARG API_URL); in `next dev` it is read at startup.
     const api = process.env.API_URL ?? "http://localhost:4000";
     return [{ source: "/api/:path*", destination: `${api}/:path*` }];
   },
